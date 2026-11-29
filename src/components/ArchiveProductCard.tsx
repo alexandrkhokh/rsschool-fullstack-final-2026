@@ -50,6 +50,12 @@ const ArchiveProductCard = ({ product }: Props) => {
                 {product.acf.pump_flow} м<sup>3</sup>/ч
               </b>
             </div>
+            <div className="product-attribute">
+              Мощность:{' '}
+              <b>
+                {product.acf.pump_power} кВт
+              </b>
+            </div>
           </div>
           <span className="price">{`${price} ${currency}`}</span>
         </div>

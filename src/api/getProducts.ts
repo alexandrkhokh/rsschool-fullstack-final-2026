@@ -1,4 +1,5 @@
 import type { Product } from '../types/product.ts';
+import type {Ranges} from "../types/ranges.ts";
 
 const API = import.meta.env.VITE_API_URL ?? '/wp-json';
 
@@ -8,14 +9,19 @@ export interface ProductsResult {
   totalPages: number;
 }
 
-export async function getProducts(page = 1, perPage = 12): Promise<ProductsResult> {
+export async function getProducts(page = 1, perPage = 12, filters?: Ranges | null, signal?: AbortSignal): Promise<ProductsResult> {
   const query = new URLSearchParams({
     page: String(page),
     per_page: String(perPage),
     _embed: 'wp:featuredmedia',
   });
 
-  const res = await fetch(`${API}/wp/v2/product?${query}`);
+  Object.entries(filters ?? {}).forEach(([key, { min, max }]) => {
+    query.set(`${key}_min`, String(min));
+    query.set(`${key}_max`, String(max));
+  });
+
+  const res = await fetch(`${API}/wp/v2/product?${query}`, {signal});
 
   if (!res.ok) {
     throw new Error(`Store API error ${res.status}`);
