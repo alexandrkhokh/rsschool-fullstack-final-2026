@@ -11,6 +11,11 @@ export default defineConfig({
         changeOrigin: true,
         secure: false,
       },
+      '/wp-content': {
+        target: 'https://130.49.153.50',
+        changeOrigin: true,
+        secure: false,
+      },
     },
   },
   test: {

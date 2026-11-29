@@ -1,0 +1,7 @@
+# Запросы к API и картинкам Netlify пересылает на WordPress (замена dev-прокси из vite.config.ts).
+# HTTP, потому что сертификат сервера самоподписанный.
+/wp-json/*    http://130.49.153.50/wp-json/:splat    200
+/wp-content/*    http://130.49.153.50/wp-content/:splat    200
+
+# Все остальные адреса отдаёт React Router (иначе 404 при обновлении /catalog)
+/*    /index.html    200
