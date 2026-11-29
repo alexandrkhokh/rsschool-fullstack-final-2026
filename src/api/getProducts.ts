@@ -5,8 +5,6 @@ const API = import.meta.env.VITE_API_URL ?? '/wp-json';
 
 const MEDIA_URL = /^https?:\/\/130\.49\.153\.50(?=\/wp-content\/)/;
 
-// У сервера самоподписанный сертификат, и браузер блокирует картинки по прямым адресам.
-// Делаем адреса относительными: тогда их загружает прокси (/wp-content) с домена сайта.
 async function readJson(res: Response) {
   return JSON.parse(await res.text(), (_key, value) =>
     typeof value === 'string' ? value.replace(MEDIA_URL, '') : value

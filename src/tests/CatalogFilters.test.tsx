@@ -32,7 +32,7 @@ describe('Фильтры каталога', () => {
     vi.useFakeTimers();
     vi.clearAllMocks();
     render(<CatalogPage />, { wrapper: MemoryRouter });
-    await wait(0); // дожидаемся ответов моков
+    await wait(0);
   });
 
   afterEach(() => {
