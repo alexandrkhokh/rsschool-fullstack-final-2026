@@ -66,4 +66,29 @@ header, footer {
     }
   }
 
+  // Точка отсчёта для кружка с количеством
+  .cart-icon {
+    position: relative;
+    display: inline-flex;
+    margin-right: 6px; // чтобы кружок не наезжал на слово «Корзина»
+  }
+
+  .cart-count {
+    position: absolute;
+    top: -9px;
+    right: -10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 16px; // при двузначном числе кружок растягивается
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: white;
+    font-size: 10px;
+    font-weight: $bold-weight;
+    line-height: 1;
+  }
+
 }

@@ -1,0 +1,61 @@
+.slider {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.title {
+  margin: 0;
+  font-size: 24px;
+}
+
+.arrows {
+  display: flex;
+  gap: 8px;
+}
+
+/* Горизонтальная лента: прокрутка с остановкой на краю карточки */
+.track {
+  --per-view: 1;
+  --gap: 16px;
+
+  display: flex;
+  gap: var(--gap);
+  margin: 0;
+  /* отступы нужны, чтобы не обрезались тень и увеличение карточки */
+  padding: 8px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 8px;
+  scrollbar-width: none;
+  list-style: none;
+}
+
+.slide {
+  flex: 0 0 calc((100% - (var(--per-view) - 1) * var(--gap)) / var(--per-view));
+  scroll-snap-align: start;
+}
+
+/* Карточки в ряду одной высоты */
+.slide > * {
+  height: 100%;
+}
+
+@media (min-width: 576px) {
+  .track {
+    --per-view: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .track {
+    --per-view: 4;
+  }
+}

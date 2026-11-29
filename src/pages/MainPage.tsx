@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { TEAM_MEMBERS } from '../constants/teamMembers';
 import { TeamMemberCard } from '../components/about/TeamMemberCard';
 import { Button } from '../components/ui/Button/Button';
+import { ProductSlider } from '../components/ProductSlider/ProductSlider';
 import styles from './MainPage.module.css';
 
 const APP_FEATURES = [
@@ -59,6 +60,8 @@ export const MainPage = (): JSX.Element => {
           />
         </div>
       </section>
+
+      <ProductSlider title="Товары из каталога" />
 
       {/* Подробный функционал приложения для пользователя */}
       <section className={styles.section}>
