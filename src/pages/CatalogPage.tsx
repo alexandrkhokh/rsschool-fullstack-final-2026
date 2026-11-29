@@ -9,41 +9,59 @@ import {InputRange} from "../components/ui/Range/InputRange.tsx";
 import type {Ranges, Range} from "../types/ranges.ts";
 import Dropdown from "../components/ui/Dropdown/Dropdown.tsx";
 
-
-
-
 export const CatalogPage = (): JSX.Element => {
   const [products, setProducts] = useState<Product[]>([]);
   const [totalPages, setTotalPages] = useState(0);
   const [page, setPage] = useState(1);
+  const [perPage, setPerPage] = useState<number>(12);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [ranges, setRanges] = useState<Ranges | null>(null)
-  const [headFilter, setHeadFilter] = useState<Range>({min: null, max: null})
-  const [flowFilter, setFlowFilter] = useState<Range>({min: null, max: null})
-  const [powerFilter, setPowerFilter] = useState<Range>({min: null, max: null})
-  const [perPage, setPerPage] = useState<number>(12);
+  const [ranges, setRanges] = useState<Ranges | null>(null);
+  const [filters, setFilters] = useState<Ranges | null>(null);
+  const [appliedFilters, setAppliedFilters] = useState<Ranges | null>(null);
 
   useEffect(() => {
     getRanges().then((data) => setRanges(data));
   }, []);
 
   useEffect(() => {
-    getProducts(page, perPage)
+    const controller = new AbortController();
+    getProducts(page, perPage, appliedFilters, controller.signal)
       .then(({products, totalPages}) => {
         setProducts(products);
         setTotalPages(totalPages);
         setError(null);
+        setIsLoading(false);
       })
       .catch((e) => {
+        if (controller.signal.aborted) {
+          return;
+        }
         setError(e.message);
-      })
-      .finally(() => {
-          setIsLoading(false)
+        setIsLoading(false);
       });
-  }, [page, perPage]);
 
-  console.log(products)
+    return () => controller.abort();
+  }, [page, perPage, appliedFilters]);
+
+  useEffect(() => {
+    if (filters === appliedFilters) return;
+
+    const timer = setTimeout(() => {
+      setAppliedFilters(filters);
+      setPage(1);
+      setIsLoading(true);
+      setError(null);
+    }, 400);
+
+    return () => clearTimeout(timer);
+  }, [filters, appliedFilters]);
+
+  const values = filters ?? ranges;
+
+  const handleFilterChange = (key: keyof Ranges) => (range: Range) => {
+    if (values) setFilters({ ...values, [key]: range });
+  };
 
   const handleSetPage = (newPage: number) => {
     setIsLoading(true);
@@ -55,19 +73,22 @@ export const CatalogPage = (): JSX.Element => {
     setIsLoading(true);
     setPage(1)
     setPerPage(val)
+    setError(null)
   }
 
-  if (error){
-    return <p>Не удалось загрузить каталог: {error}</p>;
-  }
+  const renderProducts = () => {
+    if (error) return <p>Не удалось загрузить каталог: {error}</p>;
+    if (isLoading) return <p>Загрузка...</p>;
+    if (products.length === 0) return <p>Ничего не найдено</p>;
 
-  if(isLoading) {
-    return <p>Загрузка...</p>
-  }
-
-  const head = ranges?.pump_head;
-  const flow = ranges?.pump_flow;
-  const power = ranges?.pump_power;
+    return (
+      <div className="row">
+        {products.map((p) => (
+          <ArchiveProductCard key={p.id} product={p} />
+        ))}
+      </div>
+    );
+  };
 
   return (
     <>
@@ -77,44 +98,37 @@ export const CatalogPage = (): JSX.Element => {
           <aside id="sidebar">
             <div className="mb-5">Показать <Dropdown value={perPage} onChangeSelect={onChangeSelect} data={[12, 24, 36]}/> продуктов на
               странице</div>
-            {power && power.min !== null && power.max !== null && (
-              <InputRange
-                name="Мощность"
-                unit="кВт"
-                min={power.min}
-                max={power.max}
-                value={powerFilter}
-                onChange={setPowerFilter}
-              />
-            )}
-            {head && head.min !== null && head.max !== null && (
-              <InputRange
-                name="Напор"
-                unit="м"
-                min={head.min}
-                max={head.max}
-                value={headFilter}
-                onChange={setHeadFilter}
-              />
-            )}
-            {flow && flow.min !== null && flow.max !== null && (
-              <InputRange
-                name="Расход"
-                unit="м3/ч"
-                min={flow.min}
-                max={flow.max}
-                value={flowFilter}
-                onChange={setFlowFilter}
-              />
+
+            {ranges && values && (
+              <>
+                <InputRange
+                  name="Мощность"
+                  unit="кВт"
+                  {...ranges.pump_power}
+                  step={0.25}
+                  value={values.pump_power}
+                  onChange={handleFilterChange('pump_power')}
+                />
+                <InputRange
+                  name="Напор"
+                  unit="м"
+                  {...ranges.pump_head}
+                  value={values.pump_head}
+                  onChange={handleFilterChange('pump_head')}
+                />
+                <InputRange
+                  name="Расход"
+                  unit="м3/ч"
+                  {...ranges.pump_flow}
+                  value={values.pump_flow}
+                  onChange={handleFilterChange('pump_flow')}
+                />
+              </>
             )}
           </aside>
         </div>
         <div className="col-sm-12 col-md-8 col-lg-9 col-xl-10">
-          <div className="products__cards-row">
-            <div className="row">
-              {products.map(p => <ArchiveProductCard key={p.id} product={p} />)}
-            </div>
-          </div>
+          <div className="products__cards-row">{renderProducts()}</div>
         </div>
       </div>
       <Pagination page={page} totalPages={totalPages} setPage={handleSetPage} />

@@ -7,6 +7,7 @@ interface InputRangeProps {
   unit: string;
   min: number;
   max: number;
+  step?: number;
   value: Range;
   onChange: (value: Range) => void;
 }
@@ -18,18 +19,19 @@ export const InputRange = ({
   max,
   value,
   onChange,
+  step = 1,
 }: InputRangeProps): JSX.Element => {
-  const from = value.min ?? min;
-  const to = value.max ?? max;
+  const from = value.min;
+  const to = value.max;
 
   const toPercent = (point: number) => (max > min ? ((point - min) / (max - min)) * 100 : 0);
 
   const handleFromChange = (newFrom: number) => {
-    onChange({ min: Math.min(newFrom, to), max: value.max });
+    onChange({ min: Math.min(newFrom, to), max: to });
   };
 
   const handleToChange = (newTo: number) => {
-    onChange({ min: value.min, max: Math.max(newTo, from) });
+    onChange({ min: from, max: Math.max(newTo, from) });
   };
 
   const trackStyle = {
@@ -54,6 +56,7 @@ export const InputRange = ({
           aria-label={`${name}: от`}
           min={min}
           max={max}
+          step={step}
           value={from}
           onChange={(e) => handleFromChange(Number(e.target.value))}
         />
@@ -63,6 +66,7 @@ export const InputRange = ({
           aria-label={`${name}: до`}
           min={min}
           max={max}
+          step={step}
           value={to}
           onChange={(e) => handleToChange(Number(e.target.value))}
         />

@@ -1,6 +1,6 @@
 export interface Range {
-  min: number | null
-  max: number | null
+  min: number
+  max: number
 }
 
 type PumpsProperties = 'pump_flow' | 'pump_head' | 'pump_power';

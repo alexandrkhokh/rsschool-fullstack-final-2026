@@ -20,7 +20,7 @@ const Pagination = ({page, totalPages, setPage}: PaginationProps) => {
           visibility: page > 1 ? 'visible' : 'hidden'
         }}>←</button>
         <span>{page}</span>
-        {page !== totalPages && <button onClick={increasePage}>→</button>}
+        {page < totalPages && <button onClick={increasePage}>→</button>}
       </div>
     </nav>
   )
