@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import { CatalogPage } from '../pages/CatalogPage';
 import { mockProductFull } from './mockData';
 
@@ -17,7 +18,11 @@ vi.mock('../api/getRanges.ts', () => ({
 
 describe('Dropdown', () => {
   it('показывает столько карточек, сколько выбрано в perPage', async () => {
-    const { container } = render(<CatalogPage />);
+    const { container } = render(
+      <MemoryRouter>
+        <CatalogPage />
+      </MemoryRouter>
+    );
     const getCards = () => container.querySelectorAll('.ep-product-card');
 
     await waitFor(() => expect(getCards()).toHaveLength(12));
