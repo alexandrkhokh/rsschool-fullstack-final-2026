@@ -1,13 +1,14 @@
-import {getProducts} from "../api/getProducts.ts";
+import { getProducts } from '../api/getProducts.ts';
 
-import { type JSX, useEffect, useState } from "react";
+import { type JSX, useEffect, useState } from 'react';
 import { type Product } from '../types/product';
-import ArchiveProductCard from "../components/ArchiveProductCard.tsx";
-import Pagination from "../components/Pagination.tsx";
-import {getRanges} from "../api/getRanges.ts";
-import {InputRange} from "../components/ui/Range/InputRange.tsx";
-import type {Ranges, Range} from "../types/ranges.ts";
-import Dropdown from "../components/ui/Dropdown/Dropdown.tsx";
+import ArchiveProductCard from '../components/ArchiveProductCard.tsx';
+import Pagination from '../components/Pagination.tsx';
+import { getRanges } from '../api/getRanges.ts';
+import { InputRange } from '../components/ui/Range/InputRange.tsx';
+import type { Ranges, Range } from '../types/ranges.ts';
+import Dropdown from '../components/ui/Dropdown/Dropdown.tsx';
+import { Loader } from '../components/ui/Loader/Loader.tsx';
 
 export const CatalogPage = (): JSX.Element => {
   const [products, setProducts] = useState<Product[]>([]);
@@ -27,7 +28,7 @@ export const CatalogPage = (): JSX.Element => {
   useEffect(() => {
     const controller = new AbortController();
     getProducts(page, perPage, appliedFilters, controller.signal)
-      .then(({products, totalPages}) => {
+      .then(({ products, totalPages }) => {
         setProducts(products);
         setTotalPages(totalPages);
         setError(null);
@@ -67,18 +68,18 @@ export const CatalogPage = (): JSX.Element => {
     setIsLoading(true);
     setError(null);
     setPage(newPage);
-  }
+  };
 
   const onChangeSelect = (val: number) => {
     setIsLoading(true);
-    setPage(1)
-    setPerPage(val)
-    setError(null)
-  }
+    setPage(1);
+    setPerPage(val);
+    setError(null);
+  };
 
   const renderProducts = () => {
     if (error) return <p>Не удалось загрузить каталог: {error}</p>;
-    if (isLoading) return <p>Загрузка...</p>;
+    if (isLoading) return <Loader size="lg" fullPage label="Загрузка товаров" />;
     if (products.length === 0) return <p>Ничего не найдено</p>;
 
     return (
@@ -96,8 +97,11 @@ export const CatalogPage = (): JSX.Element => {
       <div className="row">
         <div className="col-sm-12 col-md-4 col-lg-3 col-xl-2 mb-3">
           <aside id="sidebar">
-            <div className="mb-5">Показать <Dropdown value={perPage} onChangeSelect={onChangeSelect} data={[12, 24, 36]}/> продуктов на
-              странице</div>
+            <div className="mb-5">
+              Показать{' '}
+              <Dropdown value={perPage} onChangeSelect={onChangeSelect} data={[12, 24, 36]} />{' '}
+              продуктов на странице
+            </div>
 
             {ranges && values && (
               <>
