@@ -7,8 +7,9 @@ import Pagination from "../components/Pagination.tsx";
 import {getRanges} from "../api/getRanges.ts";
 import {InputRange} from "../components/ui/Range/InputRange.tsx";
 import type {Ranges, Range} from "../types/ranges.ts";
+import Dropdown from "../components/ui/Dropdown/Dropdown.tsx";
 
-const PER_PAGE = 12;
+
 
 
 export const CatalogPage = (): JSX.Element => {
@@ -21,13 +22,14 @@ export const CatalogPage = (): JSX.Element => {
   const [headFilter, setHeadFilter] = useState<Range>({min: null, max: null})
   const [flowFilter, setFlowFilter] = useState<Range>({min: null, max: null})
   const [powerFilter, setPowerFilter] = useState<Range>({min: null, max: null})
+  const [perPage, setPerPage] = useState<number>(12);
 
   useEffect(() => {
     getRanges().then((data) => setRanges(data));
   }, []);
 
   useEffect(() => {
-    getProducts(page, PER_PAGE)
+    getProducts(page, perPage)
       .then(({products, totalPages}) => {
         setProducts(products);
         setTotalPages(totalPages);
@@ -39,7 +41,7 @@ export const CatalogPage = (): JSX.Element => {
       .finally(() => {
           setIsLoading(false)
       });
-  }, [page]);
+  }, [page, perPage]);
 
   console.log(products)
 
@@ -47,6 +49,12 @@ export const CatalogPage = (): JSX.Element => {
     setIsLoading(true);
     setError(null);
     setPage(newPage);
+  }
+
+  const onChangeSelect = (val: number) => {
+    setIsLoading(true);
+    setPage(1)
+    setPerPage(val)
   }
 
   if (error){
@@ -67,11 +75,12 @@ export const CatalogPage = (): JSX.Element => {
       <div className="row">
         <div className="col-sm-12 col-md-4 col-lg-3 col-xl-2 mb-3">
           <aside id="sidebar">
-            {products.length} продуктов на странице
+            <div className="mb-5">Показать <Dropdown value={perPage} onChangeSelect={onChangeSelect} data={[12, 24, 36]}/> продуктов на
+              странице</div>
             {power && power.min !== null && power.max !== null && (
               <InputRange
-                name="Напор"
-                unit="м"
+                name="Мощность"
+                unit="кВт"
                 min={power.min}
                 max={power.max}
                 value={powerFilter}
@@ -95,7 +104,7 @@ export const CatalogPage = (): JSX.Element => {
                 min={flow.min}
                 max={flow.max}
                 value={flowFilter}
-                onChange={setHeadFilter}
+                onChange={setFlowFilter}
               />
             )}
           </aside>
