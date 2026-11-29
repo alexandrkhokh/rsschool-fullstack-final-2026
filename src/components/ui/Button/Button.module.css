@@ -19,7 +19,7 @@
 /* Варианты */
 .primary {
   border: none;
-  background-color: #2563eb;
+  background-color: var(--accent);
   color: #ffffff;
 }
 
