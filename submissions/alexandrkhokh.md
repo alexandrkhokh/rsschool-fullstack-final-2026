@@ -1,12 +1,16 @@
 # Командный проект и интервью
-## GitHub
-@alexandrkhokh
+## Участники команды
+- **Автор сдачи:** Александр Хохряков ([@alexandrkhokh](https://github.com/alexandrkhokh))
+- **Напарник:** Олег Мельников ([@Oleg-Melnikow](https://github.com/Oleg-Melnikow))
 
-## Ссылка на видео интервью
-https://youtu.be/fs-QszYenOE
+## О приложении
+Интернет-магазин насосного оборудования — SPA на React 19, TypeScript, Vite, React Router и Zustand, получающее товары из WordPress REST API. Пользователь может смотреть каталог, фильтровать насосы по мощности, напору и расходу, открывать страницу товара, собирать корзину и применять промокоды. Стартовая страница «О нас» рассказывает о приложении и команде.
 
-## Ссылка на деплой
-https://idyllic-lily-e7db43.netlify.app/
+## Ссылки
+- **Деплой:** https://idyllic-lily-e7db43.netlify.app/
+- **Репозиторий:** https://github.com/alexandrkhokh/rsschool-fullstack-final-2026
+- **Доска задач:** https://trello.com/b/ACGSeoEj/final-task-2026
+- **Видео интервью (я в роли кандидата):** https://youtu.be/fs-QszYenOE
 
 ## Список реализованных мной задач
 
