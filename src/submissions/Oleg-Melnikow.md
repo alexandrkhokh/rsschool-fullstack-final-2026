@@ -24,4 +24,4 @@
 - **Деплой приложения:** [Deploy](https://idyllic-lily-e7db43.netlify.app/)
 - **Общий репозиторий:** [GitHub](https://github.com/alexandrkhokh/rsschool-fullstack-final-2026)
 - **Доска задач:** [Trello](https://trello.com/b/ACGSeoEj/final-task-2026)
-- **Запись интервью (роль кандидата):** [ссылка на видео на YouTube / Google Диске]
+- **Запись интервью:** [YouTube](https://www.youtube.com/watch?v=mK7orAu2jyM)
